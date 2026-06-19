@@ -1,12 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { productService } from '@/services/product.service';
+import { toast } from 'sonner';
 import type { CreateProductDto, Product, ProductFilter } from '@/models/product.model';
 
-export function useCreateProduct(filters: ProductFilter, onErrorCallback?: (err: Error) => void) {
+export const useCreateProduct = (filters: ProductFilter) => {
   const queryClient = useQueryClient();
   const queryKey = ['products', filters];
 
-  return useMutation({
+  const mutation = useMutation({
+    mutationKey: ['create-product'],
     mutationFn: (newProduct: CreateProductDto) => productService.createProduct(newProduct),
     
     onMutate: async (newProductDto) => {
@@ -60,9 +62,25 @@ export function useCreateProduct(filters: ProductFilter, onErrorCallback?: (err:
       if (context?.previousProducts) {
         queryClient.setQueryData(queryKey, context.previousProducts);
       }
-      if (onErrorCallback) {
-        onErrorCallback(err);
+      
+      let message = 'Error al crear el producto';
+      if (err.response?.data) {
+        const data = err.response.data as any;
+        if (Array.isArray(data.message)) {
+          message = data.message.join(', ');
+        } else if (typeof data.message === 'string') {
+          message = data.message;
+        } else if (data.error) {
+          message = data.error;
+        }
+      } else {
+        message = err.message || message;
       }
+
+      toast.error(message, {
+        duration: 4000,
+        position: 'top-center',
+      });
     },
 
     onSuccess: (realProduct, _newProductDto, context) => {
@@ -79,6 +97,13 @@ export function useCreateProduct(filters: ProductFilter, onErrorCallback?: (err:
           ),
         };
       });
+
+      toast.success('Producto creado exitosamente', {
+        duration: 3000,
+        position: 'top-center',
+      });
     },
   });
-}
+
+  return mutation;
+};

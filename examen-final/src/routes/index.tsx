@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
 import type { ProductFilter } from '@/models/product.model'
-import { useProducts } from '@/hooks/useProducts'
+import { useGetProducts } from '@/hooks/useProducts'
 import { ProductFilters } from '@/components/ProductFilters'
 import { ProductTable } from '@/components/ProductTable'
 import { Button } from '@/components/ui/button'
@@ -16,16 +16,14 @@ function IndexPage() {
   const [filters, setFilters] = useState<ProductFilter>({})
 
   const {
-    data,
+    products,
     isLoading,
     isError,
     error,
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = useProducts(filters)
-
-  const products = data ? data.pages.flat() : []
+  } = useGetProducts(filters)
 
   const handleApplyFilters = (newFilters: ProductFilter) => {
     setFilters(newFilters)
