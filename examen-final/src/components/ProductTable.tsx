@@ -80,14 +80,11 @@ export function ProductTable({ data }: ProductTableProps) {
       }),
       columnHelper.accessor('price', {
         header: 'Precio',
-        cell: (info) => {
-          const price = info.getValue();
-          return (
-            <span className="font-semibold text-foreground block text-left">
-              ${price.toFixed(2)}
-            </span>
-          );
-        },
+        cell: (info) => (
+          <span className="font-semibold text-foreground block text-left">
+            {info.getValue()}
+          </span>
+        ),
       }),
       columnHelper.accessor('description', {
         header: 'Descripción',
@@ -95,7 +92,7 @@ export function ProductTable({ data }: ProductTableProps) {
           const desc = info.getValue();
           return (
             <span
-              className="text-muted-foreground line-clamp-1 max-w-[250px] block text-left"
+              className="text-muted-foreground truncate max-w-[250px] block text-left"
               title={desc}
             >
               {desc}
@@ -118,8 +115,7 @@ export function ProductTable({ data }: ProductTableProps) {
           if (status === 'Pendiente') {
             return (
               <div className="flex justify-start">
-                <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 animate-pulse">
-                  <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
+                <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 animate-pulse">
                   Pendiente
                 </span>
               </div>
@@ -127,8 +123,7 @@ export function ProductTable({ data }: ProductTableProps) {
           }
           return (
             <div className="flex justify-start">
-              <span className="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
                 Guardado
               </span>
             </div>
@@ -146,18 +141,18 @@ export function ProductTable({ data }: ProductTableProps) {
   });
 
   return (
-    <div className="w-full overflow-x-auto bg-card border border-border rounded-xl shadow-sm">
+    <div className="w-full overflow-x-auto">
       <table className="w-full border-collapse text-sm text-left">
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr
               key={headerGroup.id}
-              className="border-b border-border bg-muted/40 transition-colors"
+              className="border-b border-border bg-transparent transition-colors"
             >
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
-                  className="h-10 px-4 text-left align-middle font-semibold text-muted-foreground uppercase tracking-wider text-[11px]"
+                  className="h-10 px-4 text-left align-middle font-bold text-foreground text-[13px]"
                 >
                   {header.isPlaceholder
                     ? null
